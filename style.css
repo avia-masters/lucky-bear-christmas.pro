@@ -85,3 +85,36 @@ footer p{color:#aebdd1;font-size:.875rem;line-height:1.6}
  .hero h1{font-size:clamp(2.6rem,11.4vw,4.05rem)}
  .brand{width:142px}
 }
+/* Анимации и декор */
+.ambient{position:absolute;inset:0;margin:auto;max-width:1680px;z-index:0;pointer-events:none}
+.floater{position:absolute;filter:drop-shadow(0 16px 15px #1c52ae2a)}
+.ambient .dice{width:clamp(75px,7.3vw,125px);left:16%;top:40%;transform:rotate(-17deg)}
+.ambient .chip{width:clamp(84px,8.15vw,135px);right:15.4%;top:50%;transform:rotate(22deg)}
+.spark{position:absolute;width:23px;aspect-ratio:1;opacity:.65;background:#74adfa;clip-path:polygon(50% 0,57% 31%,66% 42%,100% 50%,66% 58%,57% 68%,50% 100%,43% 69%,34% 58%,0 50%,34% 42%,43% 31%)}
+.s1{left:29%;top:33%}.s2{left:25%;top:65%;width:13px}.s3{right:29%;top:39%;width:14px}.s4{right:23%;top:31%;width:26px}
+
+/* Избранное и детали */
+.heart{position:absolute;top:.62rem;right:.62rem;width:35px;height:35px;background:#08143575;backdrop-filter:blur(10px);color:white;border:1px solid #ffffff42;border-radius:50%}
+.heart .ico{width:18px;height:18px}
+.heart[aria-pressed=true]{color:#176ce3;background:white}
+.heart[aria-pressed=true] .ico{fill:currentColor}
+.game-link{display:block;border-radius:16px;line-height:inherit;color:inherit;text-decoration:none}
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;align-items:start;margin-top:2.1rem}
+.review-list summary{font-size:1rem;padding-block:1.05rem;gap:.75rem}
+.review-list .answer{padding-right:1rem}
+
+/* Диалоги и поиск */
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;width:min(92%,32rem);max-height:88vh;overscroll-behavior:contain;border-radius:26px;padding:1.85rem;background:white;color:var(--ink);box-shadow:0 24px 95px #08122642}
+dialog::backdrop{background:#09152785;backdrop-filter:blur(6px)}
+dialog h2{font-size:1.68rem}
+.dtop{gap:1rem;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center}
+.dtop .round{background:var(--soft);width:38px;height:38px}
+.search-box{gap:.8rem;border-radius:16px;padding:1rem 1.1rem;border:1px solid #c0cedd;color:var(--quiet);background:white;cursor:text;display:flex;align-items:center}
+.search-box input{background:transparent;color:var(--ink);padding:0;flex:1;min-width:0;outline:0;border:none}
+#results{margin-top:1rem}
+#results a{display:block;border-bottom:1px solid var(--rule);font-size:1rem;line-height:1.4;padding:.9rem .25rem}
+
+/* Home FAQ specifics */
+.home-faq .related-queries {display:flex;flex-wrap:wrap;gap:.48rem;padding-bottom:1.45rem}
+.home-faq .query-link {display:inline-flex;align-items:center;gap:.42rem;max-width:100%;padding:.52rem .83rem;border:1px solid var(--rule);border-radius:2rem;background:var(--soft);color:var(--darkblue);font-size:.9rem}
