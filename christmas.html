@@ -19,18 +19,6 @@
 <link rel="preload" as="font" type="font/woff" href="images/display.woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
-<style>
-/* Дополнительные стили только для этой страницы */
-.christmas-hero { background: linear-gradient(135deg, #090e19 0%, #1a253a 100%); color: white; padding: 60px 0; text-align: center; }
-.christmas-hero h1 { color: #ffcc00; text-shadow: 0 0 20px rgba(255, 204, 0, 0.4); }
-.christmas-hero p { color: #d0daec; max-width: 700px; margin: 0 auto 30px; font-size: 1.2rem; }
-.christmas-badge { display: inline-block; background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; margin-bottom: 15px; animation: pulse 2s infinite; }
-@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
-.gift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 40px; }
-.gift-card { background: white; border: 1px solid var(--rule); border-radius: 20px; padding: 24px; text-align: center; transition: transform 0.2s; }
-.gift-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
-.gift-icon { font-size: 40px; margin-bottom: 15px; display: block; }
-</style>
 </head>
 <body data-page="christmas">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -41,6 +29,7 @@
     <a href="/bonus/">Бонусы</a>
     <a href="/promo/">Промокоды</a>
     <a href="/app/">Приложение</a>
+    <!-- Ссылка на эту страницу -->
     <a href="/christmas/" style="color: #ffcc00; font-weight: 700;" aria-current="page">🎁 Подарки</a>
     <a href="/faq/">Вопросы</a>
 </nav>
@@ -52,86 +41,76 @@
 </div></header>
 
 <main id="content">
-<section class="christmas-hero">
-    <div class="wrap">
-        <span class="christmas-badge">HOT OFFER 🔥</span>
-        <h1>Новогодний Марафон Lucky Bear</h1>
-        <p>Пополняй баланс от 1000 рублей и забирай гарантированные подарки! Весь декабрь шанс на крупный выигрыш увеличен на 40%.</p>
-        <div class="actions" style="justify-content: center;">
-            <a class="btn" href="https://superplay111.store/6lwkaS" style="background: #e74c3c; box-shadow: 0 0 20px rgba(231, 76, 60, 0.4);">Получить подарок</a>
-            <a class="btn outline" href="#rules" style="color: white; border-color: white;">Условия акции</a>
-        </div>
+<!-- Hero Section как на главной, но с другим текстом -->
+<section class="hero">
+<div class="ambient" aria-hidden="true">
+    <img class="floater dice" src="images/dice.webp" alt="">
+    <img class="floater chip" src="images/chip.webp" alt="">
+    <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+</div>
+<div class="hero-text wrap">
+    <img class="mascot" src="images/gift.webp" alt="Новогодний подарок" width="420" height="420" fetchpriority="high">
+    <h1><span>Новогодний</span> Марафон</h1>
+    <p>Пополняй баланс от 1000 рублей и забирай гарантированные подарки! Весь декабрь шанс на крупный выигрыш увеличен на 40%.</p>
+    <div class="actions">
+        <a class="btn" href="https://superplay111.store/6lwkaS" rel="sponsored nofollow noopener noreferrer">Получить подарок</a>
+        <a class="btn outline" href="#rules">Условия акции</a>
     </div>
+</div>
 </section>
 
-<section class="wrap block split">
-    <div class="column">
-        <h2>Как получить новогодний бонус?</h2>
-        <p>Всё просто: регистрируйся, пополняй счет и играй с повышенными шансами.</p>
-    </div>
-    <div class="gift-grid">
-        <div class="gift-card">
-            <span class="gift-icon">💰</span>
-            <h3>Депозит от 1000₽</h3>
-            <p>Пополни игровой счет любым удобным способом (СБП, карта или крипта) на сумму от 1000 рублей.</p>
-        </div>
-        <div class="gift-card">
-            <span class="gift-icon">🎁</span>
-            <h3>Гарантированный Подарок</h3>
-            <p>Автоматически получи фриспины или процент к депозиту. Никаких сложных условий отыгрыша.</p>
-        </div>
-        <div class="gift-card">
-            <span class="gift-icon">🚀</span>
-            <h3>Шанс +40%</h3>
-            <p>Весь декабрь алгоритмы <em>lucky bear слоты</em> работают в режиме повышенной отдачи для участников марафона.</p>
-        </div>
-    </div>
-</section>
-
+<!-- Основной контент с текстом -->
 <section class="wrap block split home-faq" id="rules">
     <div class="column">
-        <h2>Подробные условия марафона</h2>
-        <p>Нажмите на вопрос, чтобы узнать все детали акции и требования к игрокам.</p>
+        <h2>Условия Новогоднего Марафона</h2>
+        <p>Нажмите на вопрос, чтобы узнать все детали акции, требования к игрокам и список подарков.</p>
     </div>
     <div class="faq-list">
         <details open>
-            <summary>В чем суть повышения шанса на 40%?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <summary>Как получить бонус за депозит от 1000₽?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>В период новогоднего марафона казино <strong>Lucky Bear</strong> выделяет специальный призовой фонд. Для игроков, внесших депозит от 1000 рублей, активируется доступ к закрытым турнирам и слотам с повышенным RTP (возвратом средств). Это не гарантирует выигрыш каждый раз, но статистически увеличивает частоту бонусных раундов в таких играх, как <em>Gates of Olympus</em> или <em>Sweet Bonanza</em>.</p>
+                <p>Для участия в марафоне достаточно пополнить игровой счет на сумму от 1000 рублей любым удобным способом (<em>лаки бир вывод на СБП</em>, карты или криптовалюта). Бонус начисляется автоматически в течение 5 минут после транзакции. Это может быть пакет фриспинов в популярных слотах или процент к сумме пополнения.</p>
             </div>
         </details>
 
         <details>
-            <summary>Какие игры участвуют в новогодней акции?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <summary>Что значит "Шанс на выигрыш +40%"?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>В акции участвуют все лицензионные <em>лакибир игровые автоматы</em>, но особый упор сделан на зимние тематики и хиты от Pragmatic Play. Также повышенный шанс распространяется на <em>live-казино</em> с живыми дилерами, включая рулетку и блэкджек.</p>
+                <p>В период новогодних праздников казино <strong>Lucky Bear</strong> активирует специальный режим для участников марафона. Это выражается в повышенной частоте выпадения бонусных раундов и множителей в таких играх, как <em>Gates of Olympus</em>, <em>Sweet Bonanza</em> и новых релизах 2026 года. Статистика показывает значительный рост RTP для активных игроков.</p>
             </div>
         </details>
 
         <details>
-            <summary>Как быстро происходит вывод выигрышей?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <summary>Какие игры участвуют в акции?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>Мы ценим ваше время. <em>Лаки бир вывод на СБП</em> и банковские карты обрабатывается в автоматическом режиме. Обычно средства поступают на счет в течение 15 минут. Для криптовалютных кошельков (USDT TRC20) процесс занимает еще меньше времени.</p>
+                <p>В марафоне участвуют все лицензионные <em>лакибир игровые автоматы</em>. Особый фокус сделан на зимние тематики и хиты от провайдеров Pragmatic Play, Hacksaw и Galaxsys. Также повышенный шанс распространяется на раздел <em>live-казино</em>, где вы можете сыграть в новогоднюю рулетку с живыми дилерами.</p>
+            </div>
+        </details>
+
+        <details>
+            <summary>Как быстро выводятся выигрыши с бонуса?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="answer">
+                <p>Мы ценим ваше время. <em>Лаки бир вывод на СБП</em> и банковские карты обрабатывается в автоматическом режиме. Обычно средства поступают на счет в течение 15 минут. Для криптовалютных кошельков (USDT TRC20) процесс занимает еще меньше времени. Никаких скрытых комиссий в новогодние праздники!</p>
             </div>
         </details>
 
         <details>
             <summary>Нужен ли промокод для участия?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>Для участия в базовом марафоне промокод не требуется — достаточно просто пополнить баланс. Однако, если у вас есть <em>lucky bear промокод 2026</em>, вы можете активировать его в личном кабинете для получения дополнительных преимуществ поверх новогоднего бонуса.</p>
+                <p>Для базового участия промокод не требуется — просто пополните баланс. Однако, если у вас есть <em>lucky bear промокод 2026</em>, вы можете активировать его в личном кабинете для получения дополнительных преимуществ поверх новогоднего бонуса. Следите за обновлениями в нашем Telegram-боте.</p>
             </div>
         </details>
-
+        
         <details>
-            <summary>Безопасно ли играть в Лаки Бир?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <summary>Безопасно ли играть в новогодние праздники?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>Абсолютно. <strong>Лакибир казино официальный сайт</strong> работает по лицензии. Все данные защищены шифрованием, а генератор случайных чисел проходит регулярный аудит. Если основной домен недоступен, всегда используйте <em>рабочее зеркало лаки бир</em>, которое сохраняет ваш прогресс и бонусы.</p>
+                <p>Абсолютно. <strong>Лакибир казино официальный сайт</strong> работает по лицензии круглый год. Все данные защищены шифрованием, а генератор случайных чисел проходит регулярный аудит. Если основной домен недоступен, всегда используйте <em>рабочее зеркало лаки бир</em>, которое сохраняет ваш прогресс и бонусы.</p>
             </div>
         </details>
     </div>
 </section>
 
-<section class="wrap feature" style="background: #fff4e6;">
+<section class="wrap feature">
     <div class="feature-copy">
         <h2>Не упусти свой шанс!</h2>
         <p>Новогодний марафон заканчивается скоро. Присоединяйся к тысячам победителей, которые уже забрали свои подарки.</p>
@@ -140,7 +119,7 @@
             <a class="textlink" href="/app/">Скачать приложение</a>
         </div>
     </div>
-    <div class="feature-visual" aria-hidden="true"><img loading="lazy" src="images/gift.webp" alt="Новогодний подарок"></div>
+    <div class="feature-visual" aria-hidden="true"><img loading="lazy" src="images/chest-open.png" alt="Подарок"></div>
 </section>
 
 </main>
