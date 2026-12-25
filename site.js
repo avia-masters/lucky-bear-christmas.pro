@@ -1,6 +1,5 @@
 'use strict';
 
-// База данных для поиска (точно как у донора, но с твоими ссылками)
 const DIRECTORY = [
   ["Главная", "/", "лаки бир lucky bear гид обзор"],
   ["Каталог игр", "/games/", "слоты live быстрые игры игровые автоматы"],
@@ -19,7 +18,7 @@ const DIRECTORY = [
   const id = name => document.getElementById(name);
   const all = (query, root = document) => Array.from(root.querySelectorAll(query));
   
-  // --- 1. Мобильное меню ---
+  // Мобильное меню
   const menu = id('menu'), toggle = id('hamburger');
   if(toggle) {
       toggle.addEventListener('click', () => {
@@ -29,7 +28,7 @@ const DIRECTORY = [
       });
   }
 
-  // --- 2. Логика Избранного (Сердечки) ---
+  // Логика Избранного
   const catalog = id('catalog');
   if(catalog) {
     const games = all('.game');
@@ -83,7 +82,7 @@ const DIRECTORY = [
     refresh();
   }
 
-  // --- 3. Поиск по сайту (Как у донора) ---
+  // Поиск по сайту
   const searchBtn = id('search-btn');
   const searchDialog = id('search');
   const searchInput = id('q');
@@ -95,7 +94,7 @@ const DIRECTORY = [
         if(searchInput) {
             searchInput.value = '';
             searchInput.focus();
-            renderResults(''); // Показываем полный список при открытии
+            renderResults('');
         }
     });
 
@@ -112,7 +111,6 @@ const DIRECTORY = [
         resultsDiv.innerHTML = '';
         
         const q = clean(query);
-        // Если запрос пустой, показываем первые 7 пунктов (как у донора)
         const listToShow = q ? DIRECTORY : DIRECTORY.slice(0, 7);
         
         const matches = listToShow.filter(item => {
@@ -141,7 +139,7 @@ const DIRECTORY = [
     }
   }
 
-  // --- 4. Яндекс Метрика (ID 115669576) ---
+  // Яндекс Метрика
   const analyticsId = 115669576;
   if(location.protocol === 'https:') {
     const ym = window.ym = window.ym || function(){(ym.a=ym.a||[]).push(arguments);};
