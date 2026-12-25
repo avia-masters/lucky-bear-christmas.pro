@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Бонусы Lucky Bear — Промокоды, Фриспины и Кэшбэк</title>
-<meta name="description" content="Все актуальные бонусы Лаки Бир: приветственный пакет до 200%, фриспины без депозита, еженедельный кэшбэк и промокоды. Узнай, как отыграть вейджер.">
+<title>Бонусы Lucky Bear — Калькулятор вейджера и условия отыгрыша</title>
+<meta name="description" content="Калькулятор оборота для бонусов Лаки Бир. Рассчитай вейджер, узнай реальные условия отыгрыша и проверь промокоды. Все виды бонусов и кэшбэка.">
 <meta name="theme-color" content="#f5faff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 
-<meta property="og:title" content="Бонусы и Акции Lucky Bear Casino">
-<meta property="og:description" content="Забирай бонусы в Лаки Бир: депозитные подарки, фриспины и кэшбэк до 15%. Проверенные промокоды 2026.">
+<meta property="og:title" content="Бонусы и Калькулятор Вейджера Lucky Bear">
+<meta property="og:description" content="Рассчитай свой бонус в Лаки Бир. Калькулятор оборота, условия отыгрыша и актуальные промокоды.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucky-bear-christmas.pro/bonus.html">
 <meta property="og:locale" content="ru_RU">
@@ -19,6 +19,29 @@
 <link rel="preload" as="font" type="font/woff" href="images/display.woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+<style>
+/* Стили специально для калькулятора */
+.tool{border:1px solid var(--rule);border-radius:var(--r);padding:clamp(1.55rem,3.35vw,3.3rem);margin-top:2.1rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7%;box-shadow:0 10px 32px #37619709;background:white}
+legend,.field-title{padding:0;font-weight:700;margin-bottom:.65rem;display:block}
+.switch{gap:4px;padding:4px;background:var(--soft);border-radius:15px;flex-wrap:wrap;display:flex}
+.switch label,.switch button{flex:1;position:relative;cursor:pointer}
+.switch input{opacity:0;position:absolute;width:100%;height:100%;margin:0;left:0;top:0;cursor:pointer}
+.switch button,.switch span{text-align:center;min-height:44px;padding:.6rem .68rem;font-size:.95rem;border-radius:11px;color:var(--quiet)}
+.switch :checked+span,.switch button[aria-pressed=true]{background:white;box-shadow:0 2px 7px #1b417c17;color:var(--darkblue);font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.3rem}
+.fields label{display:block;font-size:.93rem;font-weight:700}
+.fields input{color:var(--ink);font-weight:400;display:block;font-size:1rem;width:100%;padding:.8rem 1rem;border:1px solid #bdcada;border-radius:12px;background:white;line-height:1.5;margin-top:.38rem}
+input[aria-invalid=true]{border-color:#c74434;box-shadow:0 0 0 1px #c74434}
+.output{display:flex;flex-direction:column;background:var(--night);color:white;gap:15px;border-radius:18px;padding:clamp(1.5rem,2.8vw,2.7rem);overflow-wrap:anywhere}
+.output span{font-size:1.08rem;font-weight:700}
+.output output{font:700 clamp(2.1rem,3.55vw,3.45rem)/1.12 var(--display);color:#7bb8ff;letter-spacing:-.05em}
+.output p{color:#f5f8ff}
+.output .caution{font-size:.95rem;color:#d2dfef;margin-top:auto;padding-top:1.55rem;border-top:1px solid #ffffff30}
+#invalid{color:#ffc5b3}
+#formula:empty{display:none}
+.minor{font-size:.92rem;color:var(--darkblue);font-weight:700;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;margin-top:1rem}
+@media(max-width:800px){.tool{grid-template-columns:1fr;gap:2rem}}
+</style>
 </head>
 <body data-page="bonus">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -46,52 +69,70 @@
 </div>
 <div class="hero-text wrap">
     <h1><span>Бонусы</span> и Акции</h1>
-    <p>Щедрая программа лояльности для новых и постоянных игроков Лаки Бир.</p>
+    <p>Щедрая программа лояльности и удобный калькулятор для расчета вейджера.</p>
     <div class="actions">
         <a class="btn" href="https://superplay111.store/6lwkaS" rel="sponsored nofollow noopener noreferrer">Забрать бонус</a>
-        <a class="btn outline" href="promo.html">Ввести промокод</a>
+        <a class="btn outline" href="#calculator">Рассчитать вейджер</a>
     </div>
 </div>
 </section>
 
-<section class="wrap block split home-faq">
+<!-- Секция Калькулятора -->
+<section class="wrap block" id="calculator">
+<h2>Калькулятор оборота (Вейджера)</h2>
+<p class="section-lead">Пример в рублях. Введите числа из правил акции, чтобы узнать реальный объем ставок, который нужно сделать для вывода средств.</p>
+<div class="tool">
+<form id="math" novalidate>
+    <fieldset>
+        <legend>База расчёта</legend>
+        <div class="switch">
+            <label><input name="base" type="radio" value="one" checked><span>Только бонус</span></label>
+            <label><input name="base" type="radio" value="both"><span>Бонус + Депозит</span></label>
+        </div>
+    </fieldset>
+    <div class="fields">
+        <label>Сумма бонуса, ₽<input type="text" inputmode="decimal" name="bonus" maxlength="12" value="1000" required></label>
+        <label hidden id="dep-field">Сумма депозита, ₽<input type="text" inputmode="decimal" name="deposit" maxlength="12" value="1000" required disabled></label>
+        <label>Вейджер (×)<input type="text" inputmode="decimal" name="factor" value="35" maxlength="8" required></label>
+        <label>Доля ставки в зачёт, %<input type="text" inputmode="decimal" name="share" value="100" maxlength="6" required></label>
+    </div>
+    <button type="reset" class="minor"><svg class="ico i-reset" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .4 6"/></svg>Сбросить значения</button>
+</form>
+<div class="output" role="status">
+    <span>Необходимый оборот ставок</span>
+    <output id="total">35 000 ₽</output>
+    <p id="formula">1000 × 35 ÷ 1 = 35 000 ₽</p>
+    <p id="invalid" hidden></p>
+    <p class="caution">Оборот показывает сумму всех ставок. Реальные деньги можно потерять задолго до выполнения условия. Играйте ответственно.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap block split home-faq" id="rules">
     <div class="column">
-        <h2>Виды бонусов в Lucky Bear</h2>
-        <p>Нажмите на вопрос, чтобы узнать условия получения и отыгрыша каждого подарка.</p>
+        <h2>Что важно проверить в правилах?</h2>
+        <p>Множитель (вейджер) — это лишь одно из условий. Для успешного вывода средств важны и другие пункты.</p>
+        <a class="textlink" href="promo.html">Проверить промокод</a>
     </div>
     <div class="faq-list">
         <details open>
-            <summary>Приветственный бонус на первый депозит<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <summary>К какой сумме применяют множитель?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>Новые игроки получают <em>lucky bear приветственный бонус 200%</em> на первое пополнение счета. Максимальная сумма бонуса может достигать нескольких десятков тысяч рублей. Эти средства можно использовать для игры в слоты от Pragmatic Play и других провайдеров. Вейджер на отыгрыш составляет х35.</p>
+                <p>Обычно вейджер применяется только к сумме бонуса. Но в некоторых акциях <em>lucky bear бонусы</em> требуют отыгрыша суммы "Бонус + Депозит". Это значительно увеличивает необходимый оборот. Всегда читайте мелкий шрифт в условиях акции.</p>
             </div>
         </details>
 
         <details>
-            <summary>Фриспины без депозита<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <summary>Какая доля ставки идёт в зачёт?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>Иногда казино проводит акции, где доступны <em>лакибир фриспины без депозита</em>. Обычно они начисляются за верификацию номера телефона или подписку на Telegram-бот. Выигрыш с таких вращений имеет повышенный вейджер (х50), но позволяет начать игру без вложений.</p>
+                <p>Не все игры участвуют в отыгрыше одинаково. В слотах доля обычно 100%, а в настольных играх (рулетка, блэкджек) может быть 10% или 0%. Если доля 50%, то для зачета 100 рублей вам нужно сделать ставок на 200 рублей.</p>
             </div>
         </details>
 
         <details>
-            <summary>Еженедельный кэшбэк (Cashback)<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <summary>Есть ли лимиты на ставку при отыгрыше?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
             <div class="answer">
-                <p>Если удача отвернулась, мы вернем часть средств. <em>Luckybear кэшбэк бонус</em> начисляется каждый понедельник и зависит от вашего уровня в VIP-программе. Процент возврата варьируется от 5% до 15% от суммы проигрыша за неделю. Кэшбэк приходит с вейджером х1 или вообще без него.</p>
-            </div>
-        </details>
-
-        <details>
-            <summary>Депозитный бонус для постоянных игроков<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
-            <div class="answer">
-                <p>Не только новички получают подарки. <em>Лакибир бонус за пополнение счета</em> доступен и опытным игрокам. Следите за разделом "Акции", чтобы не пропустить предложения вроде "Бонус 50% в выходные" или "Удвоение депозита по пятницам".</p>
-            </div>
-        </details>
-
-        <details>
-            <summary>Как работает вейджер (Wager)?<svg class="ico i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 12h14M12 5v14"/></svg></summary>
-            <div class="answer">
-                <p>Вейджер — это коэффициент отыгрыша. Если вы получили бонус 1000 рублей с вейджером х30, вам нужно сделать ставок на сумму 30 000 рублей, прежде чем бонусные деньги станут реальными и их можно будет вывести на карту. Играйте в слоты с высоким RTP, чтобы отыграть быстрее.</p>
+                <p>Да, казино часто ограничивает максимальную ставку при игре на бонусные средства (например, не более 100 рублей за спин). Превышение этого лимита может привести к аннулированию бонуса и выигрыша.</p>
             </div>
         </details>
     </div>
@@ -99,13 +140,14 @@
 
 <section class="wrap feature">
     <div class="feature-copy">
-        <h2>Калькулятор отыгрыша</h2>
-        <p>Рассчитайте, сколько нужно сделать ставок, чтобы вывести бонусные средства.</p>
+        <h2>Актуальные бонусы</h2>
+        <p>Не забудь проверить раздел акций, возможно там есть предложения с более низким вейджером.</p>
         <div class="actions">
-            <a class="btn" href="https://superplay111.store/6lwkaS">Начать отыгрыш</a>
+            <a class="btn" href="https://superplay111.store/6lwkaS">Получить бонус</a>
+            <a class="textlink" href="christmas.html">Новогодняя акция</a>
         </div>
     </div>
-    <div class="feature-visual" aria-hidden="true"><img loading="lazy" src="images/gift.webp" alt="Бонус"></div>
+    <div class="feature-visual" aria-hidden="true"><img loading="lazy" src="images/gift.webp" alt="Подарок"></div>
 </section>
 
 </main>
@@ -119,6 +161,69 @@
 <dialog id="search" aria-labelledby="search-title"><div class="dtop"><h2 id="search-title">Поиск по сайту</h2><button type="button" class="round" aria-label="Закрыть поиск" data-close><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
  <label class="search-box"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5.4 5.4"/></svg><input type="search" id="q" placeholder="Игра, бонус или вопрос" autocomplete="off"></label>
  <div id="results" aria-live="polite"></div></dialog>
+
+<script>
+// Логика калькулятора
+(() => {
+  const form = document.getElementById('math');
+  if(!form) return;
+  
+  const fields = form.elements;
+  const depField = document.getElementById('dep-field');
+  
+  function toNumber(s, max) {
+    const str = s.trim().replace(',', '.');
+    const value = /^\d{1,9}(?:\.\d{1,2})?$/.test(str) ? Number(str) : NaN;
+    return value > 0 && value <= max ? value : NaN;
+  }
+
+  function calculate() {
+    const both = fields.base.value === 'both';
+    fields.deposit.disabled = !both;
+    depField.hidden = !both;
+
+    const b = toNumber(fields.bonus.value, 1000000);
+    const d = both ? toNumber(fields.deposit.value, 1000000) : 0;
+    const m = toNumber(fields.factor.value, 1000);
+    const share = toNumber(fields.share.value, 100);
+
+    // Формула: (Бонус [+ Депозит]) * Вейджер / (Доля/100)
+    const amount = ((b + (isNaN(d) ? 0 : d)) * (isNaN(m) ? 0 : m)) / ((isNaN(share) ? 100 : share) / 100);
+    
+    const ok = Number.isFinite(amount);
+    const invalidMsg = document.getElementById('invalid');
+    const totalOut = document.getElementById('total');
+    const formulaOut = document.getElementById('formula');
+
+    invalidMsg.hidden = ok;
+    
+    if (!ok) {
+      totalOut.textContent = '—';
+      formulaOut.textContent = '';
+      if(isNaN(share)) invalidMsg.textContent = 'Доля должна быть больше 0.';
+      else invalidMsg.textContent = 'Проверьте введенные данные.';
+      return;
+    }
+
+    const fmt = (n) => n.toLocaleString('ru-RU', {maximumFractionDigits: 2});
+    
+    let baseStr = both ? `(${fmt(b)} + ${fmt(d)})` : fmt(b);
+    let resultStr = fmt(amount) + ' ₽';
+    
+    // Проверка на очень большие числа
+    if(amount > 100000000) resultStr = 'Очень много ₽';
+
+    totalOut.textContent = resultStr;
+    formulaOut.textContent = `${baseStr} × ${fmt(m)} ÷ ${(share/100)} = ${resultStr}`;
+  }
+
+  form.addEventListener('input', calculate);
+  form.addEventListener('reset', () => setTimeout(calculate, 10));
+  
+  // Инициализация
+  calculate();
+})();
+</script>
 
 </body>
 </html>
