@@ -113,7 +113,6 @@ dialog{
     background:white;
     color:var(--ink);
     box-shadow:0 24px 95px #08122642;
-    /* Центрирование */
     position: fixed;
     top: 50%;
     left: 50%;
