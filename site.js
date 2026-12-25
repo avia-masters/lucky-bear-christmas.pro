@@ -1,36 +1,24 @@
 'use strict';
 
-// База данных для поиска (Страницы, Игры, Вопросы)
+// База данных для поиска (точно как у донора, но с твоими ссылками)
 const DIRECTORY = [
   ["Главная", "/", "лаки бир lucky bear гид обзор"],
   ["Каталог игр", "/games/", "слоты live быстрые игры игровые автоматы"],
-  ["Бонусы и Акции", "/bonus/", "бонус депозит фриспины кэшбэк промокод"],
-  ["Приложение", "/app/", "скачать андроид ios apk мобильная версия"],
-  ["Зеркало и Вход", "/mirror/", "зеркало вход официальный сайт блокировка"],
-  ["Частые вопросы", "/faq/", "вопросы ответы помощь поддержка"],
-  ["Новогодние Подарки", "/christmas/", "новый год подарки акция бонус 40%"],
-  
-  // Игры
-  ["Mines", "/games/#mines", "мины минёр сапёр 100HP Gaming быстрые"],
-  ["Crazy Time", "/games/#crazy-time", "крейзи тайм колесо эволюция live"],
-  ["Anubis Wrath", "/games/#anubis-wrath", "анубис египет слот pg soft"],
-  ["Tower Rush", "/games/#tower-rush", "башня тауэр галаксис быстрые"],
-  ["Wild Bounty", "/games/#wild-bounty-showdown", "вестерн ковбой слот каскады"],
-  ["Speed Roulette", "/games/#speed-roulette", "рулетка быстрая лайв дилер"],
-
-  // Вопросы (для поиска по FAQ)
-  ["Это официальный сайт?", "/faq/#site", "официальный сайт лаки бир lucky bear"],
-  ["Как войти в аккаунт?", "/faq/#entry", "вход личный кабинет пароль логин"],
-  ["Как скачать приложение?", "/faq/#download", "скачать apk андроид айфон приложение"],
-  ["Есть ли промокод?", "/faq/#code", "промокод бонус код купон"],
-  ["Как вывести деньги?", "/faq/#support", "вывод средств карта сбп крипта"]
+  ["Калькулятор оборота", "/bonus/#calculator", "бонус вейджер расчёт проценты"],
+  ["Условия бонусов", "/bonus/#rules", "бонусы срок депозит вывод"],
+  ["Проверка промокода", "/promo/#check", "промокоды акция код купон"],
+  ["Приложение для телефона", "/app/", "андроид айфон скачать android iphone ios apk мобильный"],
+  ["Вход и проверка адреса", "/mirror/", "зеркало домен официальный сайт вход"],
+  ["Частые вопросы", "/faq/", "ответы faq помощь поддержка"],
+  ["Отзывы", "/reviews/", "отзывы опыт игроков"],
+  ["Шаблоны обращений", "/contacts/#help", "контакты поддержка помощь самоограничение"],
+  ["Новогодние Подарки", "/christmas/", "новый год подарки акция бонус 40% марафон"]
 ];
 
 (() => {
   const id = name => document.getElementById(name);
   const all = (query, root = document) => Array.from(root.querySelectorAll(query));
-  const one = (query, root = document) => root.querySelector(query);
-
+  
   // --- 1. Мобильное меню ---
   const menu = id('menu'), toggle = id('hamburger');
   if(toggle) {
@@ -95,29 +83,26 @@ const DIRECTORY = [
     refresh();
   }
 
-  // --- 3. Поиск по сайту ---
+  // --- 3. Поиск по сайту (Как у донора) ---
   const searchBtn = id('search-btn');
   const searchDialog = id('search');
   const searchInput = id('q');
   const resultsDiv = id('results');
 
   if(searchBtn && searchDialog) {
-    // Открытие модалки
     searchBtn.addEventListener('click', () => {
         searchDialog.showModal();
         if(searchInput) {
             searchInput.value = '';
             searchInput.focus();
-            renderResults(''); // Показать всё при открытии
+            renderResults(''); // Показываем полный список при открытии
         }
     });
 
-    // Закрытие по клику на фон
     searchDialog.addEventListener('click', (e) => {
       if (e.target === searchDialog) searchDialog.close();
     });
 
-    // Логика поиска
     function clean(text) {
         return text.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, ' ').trim();
     }
@@ -127,15 +112,18 @@ const DIRECTORY = [
         resultsDiv.innerHTML = '';
         
         const q = clean(query);
-        const matches = DIRECTORY.filter(item => {
-            if(!q) return true; // Если пусто, показываем всё
+        // Если запрос пустой, показываем первые 7 пунктов (как у донора)
+        const listToShow = q ? DIRECTORY : DIRECTORY.slice(0, 7);
+        
+        const matches = listToShow.filter(item => {
+            if(!q) return true;
             const title = clean(item[0]);
             const keys = clean(item[2]);
             return title.includes(q) || keys.includes(q);
         });
 
         if(matches.length === 0) {
-            resultsDiv.innerHTML = '<p style="padding:1rem;color:#8a93a6">Ничего не найдено. Попробуйте «слоты», «бонус» или «вход».</p>';
+            resultsDiv.innerHTML = '<p style="padding:1rem;color:#8a93a6">Совпадений нет. Попробуйте «вход», «бонус» или название игры.</p>';
             return;
         }
 
